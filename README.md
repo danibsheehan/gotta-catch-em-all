@@ -249,7 +249,12 @@ still gets a human review before it merges.
   merge.
 - **PR guide** ([`pr-guide.yml`](.github/workflows/pr-guide.yml)) — scaffolds an empty PR
   description, posts a sticky checklist/reviewer-focus comment, and applies path-based `area:*`
-  labels (same-repo PRs only).
+  labels (same-repo PRs only). Runs on `pull_request_target`, which GitHub blocks on public repos
+  by default (since Dec 2, 2026), so a repo Actions policy (Settings → Actions → General, scoped
+  to `pr-guide.yml` only, no actor restriction so Dependabot and sandbox-routine PRs still work)
+  allows it; that setting lives outside git. If PR guide shows `startup_failure`, check the
+  policy first. It's safe because the shared `dani-actions` workflow checks out the base SHA and
+  never runs PR code — keep it that way.
 - **Lighthouse CI** ([`lighthouse.yml`](.github/workflows/lighthouse.yml)) — audits a local
   production build on every PR and posts a sticky comment with warn-level performance/
   accessibility/best-practices/SEO scores.
