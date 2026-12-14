@@ -138,6 +138,13 @@ sections from the actual diff and commits, not just which paths changed.
   `docs/readme-ui-palette.svg`** in the same change — see the `foundations:doc-writer` skill.
 - **Commit secrets** or amend/force-push/skip hooks (`--no-verify`) without being explicitly
   asked.
+- **Weaken the PR guide's `pull_request_target` safeguards.**
+  [`pr-guide.yml`](.github/workflows/pr-guide.yml) runs on `pull_request_target` under a repo
+  Actions policy scoped to that exact file path. Do not rename or move it (it fails with
+  `startup_failure` until the policy is updated), make it or the shared `dani-actions` workflow
+  it calls check out or execute PR head code, or ask for the policy to be widened to other
+  workflows. Before bumping its `dani-actions` pin, confirm the shared workflow still gates on
+  same-repo PRs and checks out the base SHA.
 - **Open, push, or merge a PR unless the user asks — outside the sandbox backlog.** Agents
   never do this autonomously for any other work in this repo. The exceptions:
   - CI itself: [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml)
